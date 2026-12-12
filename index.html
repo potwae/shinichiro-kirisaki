@@ -63,6 +63,21 @@ body{background:var(--bg);color:var(--tx);font-family:'Chakra Petch','Segoe UI',
 </style>
 </head>
 <body>
+ <div style="text-align: center; padding: 15px 0;">
+  <svg width="45" height="45" viewBox="0 0 100 100" style="animation: don 6s linear infinite;">
+    <circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+    <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50 A24,24 0 0,0 50,2 Z" fill="#000000"/>
+    <circle cx="50" cy="26" r="7" fill="#000000"/>
+    <circle cx="50" cy="74" r="7" fill="#ffffff"/>
+  </svg>
+</div>
+
+<style>
+  @keyframes don {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
 <div id="root"></div>
 <script type="text/babel">
 const {useState,useEffect,useRef}=React;
