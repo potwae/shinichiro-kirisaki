@@ -13,7 +13,7 @@
 <style>
 :root{--bg:#01040a;--cy:#22e6d0;--bl:#2f6bff;--tx:#dbeafe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
-body{background:var(--bg);color:var(--tx);font-family:'Chakra Petch','Segoe UI',system-ui,sans-serif;margin:0;overflow-x:hidden}
+body{color:var(--tx);font-family:'Chakra Petch','Segoe UI',system-ui,sans-serif;margin:0;overflow-x:hidden}
 .grid-bg{background-image:linear-gradient(rgba(47,107,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(47,107,255,.12) 1px,transparent 1px);background-size:48px 48px;animation:pan 12s linear infinite}
 @keyframes pan{to{background-position:48px 48px}}
 .rev{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--tx);font-family:'Chakra Petch','Segoe UI',
 .glitch::after{color:#22e6d0;animation:g2 4s infinite steps(1);clip-path:inset(100% 0 0 0);mix-blend-mode:screen}
 @keyframes g1{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}87%{clip-path:inset(10% 0 70% 0);transform:translate(-8px,0)}89%{clip-path:inset(45% 0 35% 0);transform:translate(6px,0)}91%{clip-path:inset(75% 0 5% 0);transform:translate(-4px,0)}93%{clip-path:inset(0 0 100% 0)}}
 @keyframes g2{0%,87%,100%{clip-path:inset(100% 0 0 0);transform:none}88%{clip-path:inset(55% 0 25% 0);transform:translate(8px,0)}90%{clip-path:inset(20% 0 60% 0);transform:translate(-6px,0)}92%{clip-path:inset(85% 0 0 0);transform:translate(4px,0)}94%{clip-path:inset(100% 0 0 0)}}
-.vig{background:radial-gradient(ellipse at center,transparent 25%,#01040a 85%)}
+.vig{background:radial-gradient(ellipse at center,transparent 30%,rgba(1,4,10,.8) 100%)}
 .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);pointer-events:none}
 .card{background:linear-gradient(145deg,rgba(47,107,255,.10),rgba(34,230,208,.05));border:1px solid rgba(34,230,208,.25);backdrop-filter:blur(6px);transition:.4s}
 .card:hover{border-color:var(--cy);box-shadow:0 0 30px rgba(34,230,208,.25);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
@@ -48,11 +48,17 @@ body{background:var(--bg);color:var(--tx);font-family:'Chakra Petch','Segoe UI',
 .on .rad .p{transform:scale(1)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .mag{transition:transform .2s,background .3s,color .3s,border-color .3s}
-@keyframes flash{0%{background:#fff;opacity:1}12%{background:#22e6d0}30%{background:rgba(1,4,10,.94)}85%{opacity:1}100%{opacity:0;background:rgba(1,4,10,.94)}}
-body.flow{--cy:#8ffff0}
+@keyframes fov{0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes ring{0%{transform:scale(.1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@keyframes sweep{0%{top:-3%}100%{top:103%}}
+@keyframes rise{0%{opacity:0;transform:scale(1.15)}25%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0}}
 body.flow .grid-bg{animation-duration:1.4s}
-body.flow .card{border-color:rgba(143,255,240,.75);box-shadow:0 0 22px rgba(34,230,208,.4)}
+body.flow .card{border-color:rgba(34,230,208,.55);box-shadow:0 0 14px rgba(34,230,208,.18)}
 body.flow .glitch::before,body.flow .glitch::after{animation-duration:.9s}
+.shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s}
+.shine:hover::after{transform:translateX(120%)}
+.rev .dot{transform:scale(.3);opacity:.3;transition:transform .6s,opacity .6s}
+.rev.on .dot{transform:none;opacity:1}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:fl 9s ease-in-out infinite alternate}
 @keyframes fl{to{transform:translate(60px,-40px) scale(1.2)}}
 .flip{perspective:900px;height:230px;cursor:pointer}
@@ -155,29 +161,34 @@ function Nav(){
 function Scr({t}){const [x,setX]=useState(t);const [n,setN]=useState(0);const r=useRef(null);
   useEffect(()=>{const C='ABCDEFGHIJKLMNOPRSTUVYZ#%&/<>';let f=0,id,io;
     const run=()=>{f=0;clearInterval(id);id=setInterval(()=>{f++;setX(t.split('').map((ch,i)=>ch===' '||i<f/2?ch:C[Math.floor(Math.random()*C.length)]).join(''));if(f>t.length*2){clearInterval(id);setX(t)}},35)};
-    if(n>0)run();else{io=new IntersectionObserver(e=>{if(e[0].isIntersecting){run();io.disconnect()}},{threshold:.6});io.observe(r.current)}
+    io=new IntersectionObserver(e=>{if(e[0].isIntersecting)run();else{clearInterval(id);setX(t)}},{threshold:.6});io.observe(r.current)
     return()=>{clearInterval(id);io&&io.disconnect()}},[t,n]);
-  return <span ref={r} onMouseEnter={()=>setN(n+1)}>{x}</span>;}
+  return <span ref={r}>{x}</span>;}
 function Tw({t}){const [n,setN]=useState(0);
   useEffect(()=>{setN(0);const id=setInterval(()=>setN(x=>{if(x>=t.length){clearInterval(id);return x}return x+3}),12);return()=>clearInterval(id)},[t]);
   return(<span className="relative block"><span className="invisible block">{t}</span><span className="absolute inset-0">{t.slice(0,n)}{n<t.length&&<span className="chain text-cyan-300">▌</span>}</span></span>);}
 function Net(){const c=useRef(null);
   useEffect(()=>{const cv=c.current,x=cv.getContext('2d');if(!x||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    let w,h,id,P=[];const m={x:-999,y:-999};
+    let w,h,id,P=[],pl=[];const m={x:-999,y:-999};
     const rs=()=>{const d=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);
-      P=Array.from({length:Math.min(70,Math.floor(w*h/16000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))};
+      P=Array.from({length:Math.min(60,Math.floor(w*h/22000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))};
     rs();
     const mv=e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
     const ln=(a,b,col)=>{x.strokeStyle=col;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()};
-    const draw=()=>{id=requestAnimationFrame(draw);if(scrollY>innerHeight*1.1)return;x.clearRect(0,0,w,h);
-      for(const a of P){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+    const ck=e=>{const r=cv.getBoundingClientRect();pl.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0})};
+    const draw=()=>{id=requestAnimationFrame(draw);x.clearRect(0,0,w,h);
+      const sp=document.body.classList.contains('flow')?3.2:1;
+      pl=pl.filter(q=>q.r<340);
+      for(const q of pl){q.r+=7;x.strokeStyle=`rgba(34,230,208,${.55*(1-q.r/340)})`;x.lineWidth=1.5;x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.stroke();x.lineWidth=1;
+        for(const a of P){const d=Math.hypot(a.x-q.x,a.y-q.y);if(d>0&&Math.abs(d-q.r)<14){a.vx+=(a.x-q.x)/d*.3;a.vy+=(a.y-q.y)/d*.3}}}
+      for(const a of P){if(Math.hypot(a.vx,a.vy)>.5){a.vx*=.97;a.vy*=.97}a.x+=a.vx*sp;a.y+=a.vy*sp;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
         const dx=a.x-m.x,dy=a.y-m.y,d=Math.hypot(dx,dy);if(d>0&&d<110){a.x+=dx/d*.9;a.y+=dy/d*.9}
-        x.fillStyle='rgba(34,230,208,.75)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.3);x.fill()}
-      for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120)ln(P[i],P[j],`rgba(47,107,255,${.4*(1-d/120)})`)}
-        const d=Math.hypot(P[i].x-m.x,P[i].y-m.y);if(d<170)ln(P[i],m,`rgba(34,230,208,${.7*(1-d/170)})`)}};
-    draw();addEventListener('resize',rs);addEventListener('mousemove',mv);
-    return()=>{cancelAnimationFrame(id);removeEventListener('resize',rs);removeEventListener('mousemove',mv)}},[]);
-  return <canvas ref={c} className="absolute inset-0 w-full h-full"/>;}
+        x.fillStyle='rgba(34,230,208,.6)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.3);x.fill()}
+      for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120)ln(P[i],P[j],`rgba(47,107,255,${.3*(1-d/120)})`)}
+        const d=Math.hypot(P[i].x-m.x,P[i].y-m.y);if(d<170)ln(P[i],m,`rgba(34,230,208,${.5*(1-d/170)})`)}};
+    draw();addEventListener('resize',rs);addEventListener('mousemove',mv);addEventListener('click',ck);
+    return()=>{cancelAnimationFrame(id);removeEventListener('resize',rs);removeEventListener('mousemove',mv);removeEventListener('click',ck)}},[]);
+  return <canvas ref={c} className="fixed inset-0 w-full h-full pointer-events-none" style={{zIndex:-1}}/>;}
 function SideDots(){const L=[["top","BAŞ"],["dosya","DOSYA"],["kisilik","KİŞİLİK"],["ego","EGO"],["hikaye","HİKÂYE"],["hedef","HEDEF"],["fun","FUN FACT"]];const [a,setA]=useState('top');
   useEffect(()=>{const f=()=>{let c='top';L.forEach(([i])=>{const e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<innerHeight*.4)c=i});setA(c)};addEventListener('scroll',f);f();return()=>removeEventListener('scroll',f)},[]);
   return(<div className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-4">{L.map(([i,t])=>(<a key={i} href={"#"+i} className="group flex items-center justify-end gap-3"><span className="text-[10px] tracking-widest text-cyan-300 opacity-0 group-hover:opacity-100 transition">{t}</span><i className={"block rounded-full transition-all "+(a===i?"w-3 h-3 bg-cyan-300 shadow-[0_0_12px_#22e6d0]":"w-2 h-2 bg-cyan-300/30")}/></a>))}</div>);}
@@ -192,7 +203,7 @@ function Hero({onFlow}){
   useEffect(()=>()=>clearTimeout(tm.current),[]);
   return(<header id="top" onMouseMove={e=>setM({x:(e.clientX/innerWidth-.5)*24,y:(e.clientY/innerHeight-.5)*24})}
     className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
-    <div className="absolute inset-0 grid-bg opacity-25"/><Net/>
+    <div className="absolute inset-0 grid-bg opacity-25"/>
     <div className="orb w-96 h-96 bg-blue-700/25 -left-20 top-10"/>
     <div className="orb w-96 h-96 bg-cyan-500/15 right-0 bottom-0" style={{animationDelay:'-4s'}}/>
     <div className="absolute inset-0 vig"/><div className="absolute inset-0 scan"/>
@@ -208,7 +219,7 @@ function Hero({onFlow}){
       <div className="order-1 md:order-2 flex justify-center" style={{transform:`perspective(900px) translate(${-m.x}px,${-m.y}px) rotateY(${m.x*.5}deg) rotateX(${-m.y*.5}deg)`,transition:'transform .25s'}}>
         <div className="relative w-64 sm:w-72 md:w-[360px] fl" onPointerDown={dn} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onContextMenu={e=>e.preventDefault()} style={{touchAction:"manipulation",userSelect:"none",WebkitTouchCallout:"none"}}>
           <div className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-blue-600/40 to-cyan-400/30 blur-3xl"/>
-          <div className="relative rounded-xl overflow-hidden border border-cyan-300/40 shadow-[0_0_50px_rgba(34,230,208,.25)]">
+          <div className="shine relative rounded-xl overflow-hidden border border-cyan-300/40 shadow-[0_0_50px_rgba(34,230,208,.25)]">
             <img src={DATA.gorsel} alt="Shin karakter görseli" className="block w-full aspect-[4/4.3] object-cover" draggable={false}/>
             <div className="absolute inset-0 scan opacity-60"/>
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#01040a] to-transparent"/>
@@ -315,7 +326,7 @@ function Hikaye(){
       <div className="text-cyan-300 tracking-[.4em] text-xs">FILE LOCKED</div>
       <p className="mt-3 text-blue-100/80">Shin’in hikâyesi henüz yazılmadı. Zincirler kırıldığında burada olacak.</p></div>)
     :(<div className="relative border-l-2 border-cyan-300/40 pl-8 space-y-10">
-      {h.map((x,n)=>(<div key={n} className="rev relative"><span className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_14px_#22e6d0]"/>
+      {h.map((x,n)=>(<div key={n} className="rev relative"><span className="dot absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_14px_#22e6d0]"/>
         <div className="card rounded-2xl p-7"><span className="inline-block px-3 py-1 border border-cyan-300/50 text-cyan-300 text-xs tracking-[.3em]" style={{fontFamily:"'Oswald',sans-serif"}}>{x.yil}</span><h3 className="text-2xl font-black mt-3">{x.baslik}</h3><p className="text-blue-100/85 mt-3 leading-relaxed">{x.metin}</p></div></div>))}</div>)}
   </section>);}
 
@@ -394,8 +405,10 @@ function App(){
     {!gone&&<div style={{opacity:open?0:1,transition:'opacity .8s',position:'fixed',inset:0,zIndex:100,pointerEvents:open?'none':'auto'}}><Gate go={go}/></div>}
     {HAS&&open&&<Player a={au}/>}
     <div className="fixed top-0 left-0 h-[3px] z-[60] bg-gradient-to-r from-blue-500 to-cyan-300" ref={bar}/>
-    {flow&&<div className="fixed inset-0 z-[110] flex items-center justify-center pointer-events-none" style={{animation:'flash 2.6s both'}}><div className="text-center"><div className="glow text-white text-7xl md:text-[10rem]" style={{fontFamily:"'Oswald',sans-serif",fontWeight:600,letterSpacing:'.1em'}}>FLOW</div><div className="text-cyan-300 tracking-[.6em] text-sm mt-2">ZİNCİRLER KIRILDI</div></div></div>}
-    <Fx/><SideDots/><Nav/><Hero key={String(open)} onFlow={onFlow}/><Stats key={"s"+open}/><Ticker w={["PRODIGY","DESTROYER","BLUE LOCK","EGO","KAMAKURA","TURKUAZ","KUR · KULLAN · PARÇALA"]}/><Ticker rv w={["RAMEN","DANGO","BEYBLADE","10-12 SAAT UYKU","24 HAZİRAN","SAĞ AYAK","KAMAKURA INTER"]}/><Dosya/><Kisilik/><Ego/><Hikaye/><Hedef/><Fun/>
+    {flow&&<div className="fixed inset-0 z-[110] flex items-center justify-center pointer-events-none overflow-hidden" style={{animation:'fov 2.8s both',background:'radial-gradient(ellipse at center,rgba(1,10,20,.55),rgba(1,4,10,.93))'}}>
+      {[0,.35,.7].map(d=><span key={d} className="absolute rounded-full border border-cyan-300/70" style={{width:'40vmin',height:'40vmin',animation:'ring 1.8s ease-out '+d+'s both'}}/>)}
+      <div className="relative text-center" style={{animation:'rise 2.8s both'}}><div data-t="FLOW" className="glitch text-7xl md:text-[9rem] leading-none bg-gradient-to-b from-slate-100 via-cyan-300 to-blue-600 bg-clip-text text-transparent" style={{fontFamily:"'Oswald',sans-serif",fontWeight:600,letterSpacing:'.12em'}}>FLOW</div><div className="text-cyan-300/90 tracking-[.6em] text-xs md:text-sm mt-3">ZİNCİRLER KIRILDI</div></div></div>}
+    <Net/><Fx/><SideDots/><Nav/><Hero key={String(open)} onFlow={onFlow}/><Stats key={"s"+open}/><Ticker w={["PRODIGY","DESTROYER","BLUE LOCK","EGO","KAMAKURA","TURKUAZ","KUR · KULLAN · PARÇALA"]}/><Ticker rv w={["RAMEN","DANGO","BEYBLADE","10-12 SAAT UYKU","24 HAZİRAN","SAĞ AYAK","KAMAKURA INTER"]}/><Dosya/><Kisilik/><Ego/><Hikaye/><Hedef/><Fun/>
     <footer className="text-center py-14 text-xs tracking-[.3em] text-cyan-300/70 border-t border-cyan-300/10"><div>𝐒𝐇𝐈𝐍𝐈𝐂𝐇𝐈𝐑𝐎 𝐊𝐈𝐑𝐈𝐒𝐀𝐊𝐈 — BLUE LOCK PLAYER FILE</div><a href="#top" className="mag inline-block mt-6 px-6 py-2 border border-cyan-300/40 hover:border-cyan-300 hover:text-cyan-300">↑ BAŞA DÖN</a></footer></>);}
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
