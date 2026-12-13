@@ -47,6 +47,12 @@ body{background:var(--bg);color:var(--tx);font-family:'Chakra Petch','Segoe UI',
 .rad .p{transform:scale(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .on .rad .p{transform:scale(1)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.mag{transition:transform .2s,background .3s,color .3s,border-color .3s}
+@keyframes flash{0%{background:#fff;opacity:1}12%{background:#22e6d0}30%{background:rgba(1,4,10,.94)}85%{opacity:1}100%{opacity:0;background:rgba(1,4,10,.94)}}
+body.flow{--cy:#8ffff0}
+body.flow .grid-bg{animation-duration:1.4s}
+body.flow .card{border-color:rgba(143,255,240,.75);box-shadow:0 0 22px rgba(34,230,208,.4)}
+body.flow .glitch::before,body.flow .glitch::after{animation-duration:.9s}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:fl 9s ease-in-out infinite alternate}
 @keyframes fl{to{transform:translate(60px,-40px) scale(1.2)}}
 .flip{perspective:900px;height:230px;cursor:pointer}
@@ -77,7 +83,28 @@ const DATA={
  sesLink:"https://youtu.be/8SvGOh66AeM",
  kisa:"SHIN",lakap:"THE PRODIGY",
  slogan:"“İnsanları, onların sana kendilerini anlattığı kadar tanırsın.”",
- hikaye:[{"yil": "0-6 YAŞ", "baslik": "Kamakura'da İlk Kıvılcım", "metin": "Shin, ileride idolü olacak Lionel Messi ile aynı gün olan 24 Haziran sabahı Kamakura Özel Hastanesinde dünyaya gelmiştir. Babası Shun ona kendisiyle benzer bir isme sahip olması için Shinichiro adını koymuş ama kısaltım olan Shin'i kullanmayı uygun görmüştür; babası için anlamsız olan bu isme sonrasında anlam yüklenecektir. Shin'in babası başarılı bir Avukat, annesi Emma ise işinde deneyim sahibi bir Muhasebecidir. Ailenin tek çocuğu olduğundan dolayı parasal bir dertleri olmamış, yeterli birikimlere sahip olduklarından dolayı bolluk içinde bir çocukluk geçirmiştir. Kendisi henüz 4 yaşındayken mahallede arkadaşlarıyla beraber ilk defa futbol oynamış ve o günden itibaren büyülenmiştir. 2 sene boyunca her okuldan geldiğinde bazen verilen ev ödevlerini dahi yapmadan top koşturmaya giden Shin, ailesinden bu konuda destek de almıştır; sonuçta daha küçük bir çocuk, eğlenmesi daha iyi diye düşünülmüştür. Shin 6 yaşlarının başlarındayken yine mahallede futbol oynarken Kamakura İnter Classic takımının teknik direktörü tarafından izlenmiş ve o an ailesi ile görüşülerek Shin'i altyapı takımına dahil etmişlerdir."}, {"yil": "6-11 YAŞ", "baslik": "Forvete Geçiş ve Şampiyonluk Serisi", "metin": "Shin, Kamakura İnter Classic takımının altyapısına girdikten sonra başta bek olarak görev almış ve çok kötü bir performans sergilemiştir. Kendisinin ana pozisyonu olan forvete geçtikten sonra ise takımına her maç başına en az 1 gol katkısı, bazı maçlar ise 2+ gibi muazzam katkılar vererek ilk senesinde takımını 6 yaş kategorisinde şampiyonluğa taşımıştır. Shin bu istikrarı 5 sene boyunca devam ettirirken futbola olan bağı daha da artmış, bunu yaparken derslerinden de feragat etmemiştir. Ailesi ona köstek olmaktansa her zaman yanında durmuş ve ona ne ekipman lazımsa, ne isterse satın almaktan çekinmemişlerdir. Shin 11 yaşına geldiğinde ise ana takım olan Kamakura İnter'den bir transfer teklifi almıştır. Kamakura İnter Classic'teki takım arkadaşları ve teknik direktörü ile vedalaşmış, veda partisi hazırlanmış ve Shin en iyi şekilde buradan uğurlanarak Kamakura İnter'e transfer edilmiştir."}, {"yil": "11-16 YAŞ", "baslik": "Üst Ligin Zirvesi ve Egonun Doğuşu", "metin": "Shin, Kamakura İnter takımına transfer olduğu andan itibaren asıl kategorinin ve üst ligin ne kadar zor olduğunu anlamış, ilk senesinde bunun üstünden kalkamayarak normalden çok daha kötü bir performans vermiştir. Fakat 2. senesinde yani 12 yaşındayken eski haline dönerek maç başına 2 gol katkısı gibi akılalmaz bir performans istatistiği göstererek neler olacağının habercisi olmuştur. 16 yaşına kadar her maç en az 1 gol, en az 1 asist katkısıyla oynayarak her sene şampiyon olmuş, her sene ligin en iyisi seçilmiş olsa da ulusallarda güzel bir başarı elde edememiştir. Shin'in egosu da tam 16 yaşlarındayken yavaş yavaş oluşmaya başlamış, 17 yaşında zirveyi görmüş ve Blue Lock projesi ile iyice alevlenmiştir. Ayrıca Shin'in aile bağları 16 yaşının başlarında iyice zayıflamıştır; okul ve aile ile olan bağlarını ise Blue Lock projesi ile tamamen koparacaktır."}, {"yil": "16-GÜNCEL", "baslik": "Zincirlerin Kırılışı ve Blue Lock", "metin": "Shin 17 yaşına bastığı andan itibaren hayatı değişti. Egosu çevresini şekillendirmeye, takımını kendisine bağlı bir şekle sokmaya başladı; bu bağlılık kapsamında attığı gollerin haddi hesabı yoktu. Sadece kendisine pas atılır, kalan her şeyi Shin yapardı. Bu kendisini mental ve fiziken aşırı derecede yoruyor olsa da kazandığı başarılar bunların yanında bir hiçti. Bir gün eve gelen o mektup ile hayatının değişeceğini anladı: Blue Lock adında 300 forvetin seçim hakkı kazanıp sadece 1 kişinin Dünyanın En İyisi olacağı bu projenin kaynakları ve arkası sağlamdı. Shin araştırmaları sonucu 'Belki de burayı kullanarak hedeflerime yaklaşabilirim' kafasına girerek mektuba karşılık verdi ve belirlenen tarihte tesislere gitmek üzere hazırlıklara başladı. Ailesi ile uzun bir süre görüşmeyeceği için yıllar sonra eskisi gibi yemek yedi, vedalaştı, güzelce bavulunu hazırladı ve verilen konumdan bir otobüse binerek tesislere doğru yola çıktı. Kalan hikayeyi kendisi yazacak..."}],
+ hikaye:[
+ {
+  "yil": "0-6 YAŞ",
+  "baslik": "Kamakura’da İlk Kıvılcım",
+  "metin": "Shin, ileride idolü olacak Lionel Messi ile aynı gün olan 24 Haziran sabahı Kamakura Özel Hastanesi’nde dünyaya gelmiştir. Babası Shun ona kendisiyle benzer bir isme sahip olması için Shinichiro adını koymuş ama kısaltması olan Shin’i kullanmayı uygun görmüştür; babası için anlamsız olan bu isme sonrasında anlam yüklenecektir. Shin’in babası başarılı bir avukat, annesi Emma ise işinde deneyim sahibi bir muhasebecidir. Ailenin tek çocuğu olduğundan dolayı parasal bir dertleri olmamış, yeterli birikimlere sahip olduklarından dolayı bolluk içinde bir çocukluk geçirmiştir. Kendisi henüz 4 yaşındayken mahallede arkadaşlarıyla beraber ilk defa futbol oynamış ve o günden itibaren büyülenmiştir. 2 sene boyunca her okuldan geldiğinde bazen verilen ev ödevlerini dahi yapmadan top koşturmaya giden Shin, ailesinden bu konuda destek de almıştır; sonuçta daha küçük bir çocuk, eğlenmesi daha iyi diye düşünülmüştür. Shin 6 yaşlarının başlarındayken yine mahallede futbol oynarken Kamakura İnter Classic takımının teknik direktörü tarafından izlenmiş ve o an ailesi ile görüşülerek Shin’i altyapı takımına dahil etmişlerdir."
+ },
+ {
+  "yil": "6-11 YAŞ",
+  "baslik": "Forvete Geçiş ve Şampiyonluk Serisi",
+  "metin": "Shin, Kamakura İnter Classic takımının altyapısına girdikten sonra başta bek olarak görev almış ve çok kötü bir performans sergilemiştir. Kendisinin ana pozisyonu olan forvete geçtikten sonra ise takımına her maç başına en az 1 gol katkısı vererek ilk senesinde takımını 6 yaş kategorisinde şampiyonluğa taşımıştır. Shin bu istikrarı 5 sene boyunca devam ettirirken futbola olan bağı daha da artmış, bunu yaparken derslerinden de feragat etmemiştir. Ailesi ona köstek olmaktansa her zaman yanında durmuş ve ona ne ekipman lazımsa, ne isterse satın almaktan çekinmemişlerdir. Shin 11 yaşına geldiğinde ise ana takım olan Kamakura İnter’den bir transfer teklifi almıştır. Kamakura İnter Classic’teki takım arkadaşları ve teknik direktörü ile vedalaşmış, veda partisi hazırlanmış ve Shin en iyi şekilde buradan uğurlanarak Kamakura İnter’e transfer edilmiştir."
+ },
+ {
+  "yil": "11-16 YAŞ",
+  "baslik": "Üst Ligin Zirvesi ve Egonun Doğuşu",
+  "metin": "Shin, Kamakura İnter takımına transfer olduğu andan itibaren asıl kategorinin ve üst ligin ne kadar zor olduğunu anlamış, ilk senesinde bunun üstünden kalkamayarak normalden çok daha kötü bir performans vermiştir. Fakat 2. senesinde yani 12 yaşındayken eski haline dönerek maç başına 2 gol katkısı gibi akıl almaz bir performans istatistiği göstererek neler olacağının habercisi olmuştur. 16 yaşına kadar her maç en az 1 gol, en az 1 asist katkısıyla oynayarak her sene şampiyon olmuş, her sene ligin en iyisi seçilmiş olsa da ulusallarda güzel bir başarı elde edememiştir. Shin’in egosu da tam 16 yaşlarındayken yavaş yavaş oluşmaya başlamış, 17 yaşında zirveyi görmüş ve Blue Lock projesi ile iyice alevlenmiştir. Ayrıca Shin’in aile bağları 16 yaşının başlarında iyice zayıflamıştır; okul ve aile ile olan bağlarını ise Blue Lock projesi ile tamamen koparacaktır."
+ },
+ {
+  "yil": "16-GÜNCEL",
+  "baslik": "Zincirlerin Kırılışı ve Blue Lock",
+  "metin": "Shin 17 yaşına bastığı andan itibaren hayatı değişti. Egosu çevresini şekillendirmeye, takımını kendisine bağlı bir şekle sokmaya başladı; bu bağlılık kapsamında attığı gollerin haddi hesabı yoktu. Sadece kendisine pas atılır, kalan her şeyi Shin yapardı. Bu kendisini mental ve fiziken aşırı derecede yoruyor olsa da kazandığı başarılar bunların yanında bir hiçti. Bir gün eve gelen o mektup ile hayatının değişeceğini anladı: Blue Lock adında 300 forvetin seçim hakkı kazanıp sadece 1 kişinin Dünyanın En İyisi olacağı bu projenin kaynakları ve arkası sağlamdı. Shin araştırmaları sonucu “Belki de burayı kullanarak hedeflerime yaklaşabilirim” kafasına girerek mektuba karşılık verdi ve belirlenen tarihte tesislere gitmek üzere hazırlıklara başladı. Ailesi ile uzun bir süre görüşmeyeceği için yıllar sonra eskisi gibi yemek yedi, vedalaştı, güzelce bavulunu hazırladı ve verilen konumdan bir otobüse binerek tesislere doğru yola çıktı. Kalan hikâyeyi kendisi yazacak..."
+ }
+],
  sebep:["Shin küçükken futbolu, yaşadığı yerdeki arkadaşlarıyla yalnızca eğlence için oynuyordu. Henüz 6 yaşındayken mahallenin yerel takımlarından Kamakura Inter Classic’in altyapısına, orada çalışan teknik direktör tarafından alındı ve profesyonelliğe ilk adımını attı. Kamakura Inter Classic, Kamakura Inter’in alt takımı sayılır; Shin 11 yaşından sonra ana takım Kamakura Inter’e geçti ve Blue Lock’a kadar bütün hayatını orada geçirdi.","O günden sonra bu işin ciddiyetle yapılabileceğini keşfetti ve futbola parasal olarak da bakmaya başladı. Yine de asıl amacı hiç değişmedi: insanları ezerek zevk almak, yeteneğiyle birincilik tahtına oturmak, egosunu tatmin ederek daha da yükselmek ve eğlenmek."],
  hedef:"Asıl amacı, dünyanın en iyi takımlarından biri olan Re Al’de forvet olarak oynamaktır. Orada alacağı maaşla ve takımın düzenine atacağı goller ve yapacağı katkılarla Yılın En İyi Oyuncusu ödülünü alıp Dünyanın En İyisi olacaktır.",
  funFacts:[
@@ -90,7 +117,7 @@ const DATA={
   ["Ramen & Dango","En sevdiği yemek ramen, en sevdiği tatlı dango. Küçüklüğünden beri dangoya bayılır; tonlarca yese de bıkmayacağını düşünür."],
   ["Gizli tutku","Doğum günlerinde futbol eşyaları almayı sever. Ayrıca bir Beyblade tutkunudur; kimseye söylemese de bir Beyblade hediyesi onu çocukluğuna döndürebilir."],
   ["Soğukluğun kaynağı","Aile bağları zayıf. Ailesiyle az vakit geçirdiği için insan ilişkilerinde zorlanır; küçük çapta bir öfke problemi olduğu söylenebilir."],
-  ["6 yaşında lisanslı","Kamakura Inter Classic altyapısına 6 yaşında, teknik direktörün gözüne girerek alındı. 11 yaşında alt takımdan ana takım Kamakura Inter’e geçti."],
+  ["6 yaşında lisanslı","Kamakura Inter Classic altyapısına 6 yaşında, teknik direktörün gözüne girerek alındı. 11 yaşında alt takımdan ana takım Kamakura Inter’e geçti, aktif lisansı Kamakura Inter takımına ait."],
   ["Yerel takımı yozlaştırdı","Mahalle takımını kendi oyun düzenine göre biçimlendirdi; herkes Shin’e pas atmayı öğrendi."],
   ["Sağ ayak","Baskın ayağı sağ. Boyu 1,86, kilosu 74; ince ama sert bir yapıya sahip."]
  ]
@@ -108,7 +135,7 @@ function Head({no,tr,en}){return(
   <div className="rev mb-14 relative">
     <div className="absolute -top-6 -left-1 text-[110px] md:text-[170px] font-black leading-none select-none" style={{WebkitTextStroke:'1px rgba(34,230,208,.28)',color:'transparent'}}>{no}</div>
     <div className="relative pt-10"><div className="text-cyan-300/70 tracking-[.4em] text-xs mb-2">{en}</div>
-    <h2 className="text-4xl md:text-6xl font-black tracking-tight">{tr}<span className="text-cyan-300">.</span></h2>
+    <h2 className="text-4xl md:text-6xl font-black tracking-tight"><Scr t={tr}/><span className="text-cyan-300">.</span></h2>
     <div className="h-1 w-24 mt-4 bg-gradient-to-r from-blue-500 to-cyan-300"/></div>
   </div>);}
 function Nav(){
@@ -125,32 +152,64 @@ function Nav(){
     </div>
     {o&&<div className="md:hidden border-t border-cyan-300/20 bg-[#01040a]/95 grid grid-cols-2 text-xs tracking-widest">{L.map(([i,t])=><a key={i} href={"#"+i} onClick={()=>setO(false)} className={"py-4 text-center border-b border-cyan-300/10 "+cl(i)}>{t}</a>)}</div>}
   </nav>);}
+function Scr({t}){const [x,setX]=useState(t);const [n,setN]=useState(0);const r=useRef(null);
+  useEffect(()=>{const C='ABCDEFGHIJKLMNOPRSTUVYZ#%&/<>';let f=0,id,io;
+    const run=()=>{f=0;clearInterval(id);id=setInterval(()=>{f++;setX(t.split('').map((ch,i)=>ch===' '||i<f/2?ch:C[Math.floor(Math.random()*C.length)]).join(''));if(f>t.length*2){clearInterval(id);setX(t)}},35)};
+    if(n>0)run();else{io=new IntersectionObserver(e=>{if(e[0].isIntersecting){run();io.disconnect()}},{threshold:.6});io.observe(r.current)}
+    return()=>{clearInterval(id);io&&io.disconnect()}},[t,n]);
+  return <span ref={r} onMouseEnter={()=>setN(n+1)}>{x}</span>;}
+function Tw({t}){const [n,setN]=useState(0);
+  useEffect(()=>{setN(0);const id=setInterval(()=>setN(x=>{if(x>=t.length){clearInterval(id);return x}return x+3}),12);return()=>clearInterval(id)},[t]);
+  return(<span className="relative block"><span className="invisible block">{t}</span><span className="absolute inset-0">{t.slice(0,n)}{n<t.length&&<span className="chain text-cyan-300">▌</span>}</span></span>);}
+function Net(){const c=useRef(null);
+  useEffect(()=>{const cv=c.current,x=cv.getContext('2d');if(!x||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    let w,h,id,P=[];const m={x:-999,y:-999};
+    const rs=()=>{const d=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);
+      P=Array.from({length:Math.min(70,Math.floor(w*h/16000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))};
+    rs();
+    const mv=e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
+    const ln=(a,b,col)=>{x.strokeStyle=col;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()};
+    const draw=()=>{id=requestAnimationFrame(draw);if(scrollY>innerHeight*1.1)return;x.clearRect(0,0,w,h);
+      for(const a of P){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+        const dx=a.x-m.x,dy=a.y-m.y,d=Math.hypot(dx,dy);if(d>0&&d<110){a.x+=dx/d*.9;a.y+=dy/d*.9}
+        x.fillStyle='rgba(34,230,208,.75)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.3);x.fill()}
+      for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120)ln(P[i],P[j],`rgba(47,107,255,${.4*(1-d/120)})`)}
+        const d=Math.hypot(P[i].x-m.x,P[i].y-m.y);if(d<170)ln(P[i],m,`rgba(34,230,208,${.7*(1-d/170)})`)}};
+    draw();addEventListener('resize',rs);addEventListener('mousemove',mv);
+    return()=>{cancelAnimationFrame(id);removeEventListener('resize',rs);removeEventListener('mousemove',mv)}},[]);
+  return <canvas ref={c} className="absolute inset-0 w-full h-full"/>;}
+function SideDots(){const L=[["top","BAŞ"],["dosya","DOSYA"],["kisilik","KİŞİLİK"],["ego","EGO"],["hikaye","HİKÂYE"],["hedef","HEDEF"],["fun","FUN FACT"]];const [a,setA]=useState('top');
+  useEffect(()=>{const f=()=>{let c='top';L.forEach(([i])=>{const e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<innerHeight*.4)c=i});setA(c)};addEventListener('scroll',f);f();return()=>removeEventListener('scroll',f)},[]);
+  return(<div className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-4">{L.map(([i,t])=>(<a key={i} href={"#"+i} className="group flex items-center justify-end gap-3"><span className="text-[10px] tracking-widest text-cyan-300 opacity-0 group-hover:opacity-100 transition">{t}</span><i className={"block rounded-full transition-all "+(a===i?"w-3 h-3 bg-cyan-300 shadow-[0_0_12px_#22e6d0]":"w-2 h-2 bg-cyan-300/30")}/></a>))}</div>);}
 function Typer(){const W=["KUR.","KULLAN.","PARÇALA.","BİRİNCİ OL."];const [i,setI]=useState(0);
   useEffect(()=>{const t=setInterval(()=>setI(x=>(x+1)%W.length),1800);return()=>clearInterval(t)},[]);
   return(<div className="mt-5 h-6 text-sm tracking-[.4em] text-blue-300"><span className="text-cyan-300">▸ </span><span key={i} style={{display:'inline-block',animation:'up .5s both'}}>{W[i]}</span></div>);}
 function Count({to}){const [v,setV]=useState(0);useEffect(()=>{let n=0;const t=setInterval(()=>{n+=Math.ceil(to/40);if(n>=to){n=to;clearInterval(t)}setV(n)},30);return()=>clearInterval(t)},[to]);return <>{v}</>}
-function Hero(){
-  const [m,setM]=useState({x:0,y:0});
+function Hero({onFlow}){
+  const [m,setM]=useState({x:0,y:0});const [hold,setHold]=useState(false);const tm=useRef(null);
+  const dn=()=>{setHold(true);clearTimeout(tm.current);tm.current=setTimeout(()=>{setHold(false);onFlow&&onFlow()},1400)};
+  const up=()=>{setHold(false);clearTimeout(tm.current)};
+  useEffect(()=>()=>clearTimeout(tm.current),[]);
   return(<header id="top" onMouseMove={e=>setM({x:(e.clientX/innerWidth-.5)*24,y:(e.clientY/innerHeight-.5)*24})}
     className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
-    <div className="absolute inset-0 grid-bg opacity-25"/>
+    <div className="absolute inset-0 grid-bg opacity-25"/><Net/>
     <div className="orb w-96 h-96 bg-blue-700/25 -left-20 top-10"/>
     <div className="orb w-96 h-96 bg-cyan-500/15 right-0 bottom-0" style={{animationDelay:'-4s'}}/>
     <div className="absolute inset-0 vig"/><div className="absolute inset-0 scan"/>
     <div className="relative max-w-6xl mx-auto px-5 w-full grid md:grid-cols-2 gap-12 items-center">
-      <div className="order-2 md:order-1 text-center md:text-left">
+      <div className="order-2 md:order-1 text-center md:text-left" style={{transform:'translateY(calc(var(--sy,0)*.25px))',opacity:'calc(1 - var(--sy,0)/900)'}}>
         <div className="text-cyan-300 tracking-[.5em] text-xs mb-6">BLUE LOCK PROJECT / PLAYER FILE</div>
         <h1 data-t={DATA.kisa} style={{fontFamily:"'Oswald',sans-serif",fontWeight:600,letterSpacing:'.08em',animation:'up 1s both'}} className="glitch text-[28vw] md:text-[170px] leading-none bg-gradient-to-b from-slate-100 via-cyan-300 to-blue-700 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(34,230,208,.35)]">{DATA.kisa}</h1>
         <div style={{fontFamily:"'Oswald',sans-serif",fontWeight:500}} className="text-lg md:text-2xl tracking-[.6em] text-cyan-300/90 mt-1">{DATA.lakap}</div>
         <Typer/>
         <p className="mt-8 max-w-md mx-auto md:mx-0 text-blue-100/80 italic">{DATA.slogan}</p>
-        <a href="#dosya" className="inline-block mt-8 px-8 py-3 border border-cyan-300 text-cyan-300 tracking-widest text-sm hover:bg-cyan-300 hover:text-black transition">DOSYAYI AÇ ↓</a>
+        <a href="#dosya" className="mag inline-block mt-8 px-8 py-3 border border-cyan-300 text-cyan-300 tracking-widest text-sm hover:bg-cyan-300 hover:text-black">DOSYAYI AÇ ↓</a>
       </div>
       <div className="order-1 md:order-2 flex justify-center" style={{transform:`perspective(900px) translate(${-m.x}px,${-m.y}px) rotateY(${m.x*.5}deg) rotateX(${-m.y*.5}deg)`,transition:'transform .25s'}}>
-        <div className="relative w-64 sm:w-72 md:w-[360px] fl">
+        <div className="relative w-64 sm:w-72 md:w-[360px] fl" onPointerDown={dn} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onContextMenu={e=>e.preventDefault()} style={{touchAction:"manipulation",userSelect:"none",WebkitTouchCallout:"none"}}>
           <div className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-blue-600/40 to-cyan-400/30 blur-3xl"/>
           <div className="relative rounded-xl overflow-hidden border border-cyan-300/40 shadow-[0_0_50px_rgba(34,230,208,.25)]">
-            <img src={DATA.gorsel} alt="Shin karakter görseli" className="block w-full aspect-[4/4.3] object-cover"/>
+            <img src={DATA.gorsel} alt="Shin karakter görseli" className="block w-full aspect-[4/4.3] object-cover" draggable={false}/>
             <div className="absolute inset-0 scan opacity-60"/>
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#01040a] to-transparent"/>
             <div className="absolute top-3 left-3 px-3 py-1 text-[10px] tracking-[.3em] text-cyan-300 bg-[#01040a]/70 backdrop-blur border border-cyan-300/40">{DATA.gorselAd.toUpperCase()}</div>
@@ -158,6 +217,8 @@ function Hero(){
           </div>
           <span className="cn -top-2 -left-2 border-r-0 border-b-0"/><span className="cn -top-2 -right-2 border-l-0 border-b-0"/>
           <span className="cn -bottom-2 -left-2 border-r-0 border-t-0"/><span className="cn -bottom-2 -right-2 border-l-0 border-t-0"/>
+          <div className="mt-6 text-center text-[10px] tracking-[.3em] text-cyan-300/70">GÖRSELE BASILI TUT · ZİNCİRİ KIR</div>
+          <div className="h-[3px] bg-white/10 mt-2"><i className="block h-full bg-cyan-300 shadow-[0_0_10px_#22e6d0]" style={{width:hold?'100%':'0%',transition:hold?'width 1.4s linear':'width .3s'}}/></div>
         </div>
       </div>
     </div></header>);}
@@ -170,7 +231,7 @@ function Stats(){
   </div></div>);}
 function Ticker({w,rv}){
   const r=[...w,...w];
-  return(<div className="border-b border-cyan-300/20 py-4 overflow-hidden"><div className="mq" style={rv?{animationDirection:'reverse'}:{}}>
+  return(<div className="border-b border-cyan-300/20 py-4 overflow-hidden" style={{transform:'skewX(calc(var(--vel,0)*1deg))',transition:'transform .25s'}}><div className="mq" style={rv?{animationDirection:'reverse'}:{}}>
     {[0,1].map(k=><div key={k} className="flex shrink-0">{r.map((t,i)=><span key={i} className={"flex items-center gap-8 pr-8 text-sm tracking-[.5em] whitespace-nowrap "+(rv?"text-blue-200/45":"text-cyan-300/80")} style={{fontFamily:"'Oswald',sans-serif"}}>{t}<b className="text-blue-500">◆</b></span>)}</div>)}
   </div></div>);}
 function Dosya(){
@@ -187,7 +248,7 @@ function Dosya(){
         <p className="text-blue-100/85 leading-relaxed text-sm">Küçük yaşta olağandışı yeteneği ve abisiyle uyumu yüzünden <i>Child Prodigy</i> lakabı takıldı. Şimdi 17’sinde olduğu için “Child” gitti, geriye yalnızca <b>Prodigy</b> kaldı. Kelime hem dâhi hem de zihinsel sıkışma/boşluk demektir; lakap Shin’in kendisini anlatır.</p>
       </div>
       <div className="rev md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-4 auto-rows-fr">
-        {rows.map(([k,v])=>(<div key={k} className="card rounded-xl p-4 flex flex-col justify-center"><div className="text-[10px] tracking-widest text-cyan-300/70">{k.toUpperCase()}</div><div className="font-bold mt-1 text-sm">{v}</div></div>))}
+        {rows.map(([k,v])=>(<div key={k} className="card rounded-xl p-4 flex flex-col justify-center"><div className="text-[10px] tracking-widest text-cyan-300/70">{k.toLocaleUpperCase('tr-TR')}</div><div className="font-bold mt-1 text-sm">{v}</div></div>))}
       </div>
     </div>
     <div className="rev grid md:grid-cols-2 gap-4 mt-4">
@@ -210,7 +271,7 @@ function Kisilik(){
         <div className="font-bold mt-1">{t[1]}</div></button>))}
     </div>
     <div key={i} className="card rounded-2xl p-8 md:p-10" style={{animation:'up .6s both'}}>
-      <p className="text-lg leading-relaxed text-blue-50/90">{T[i][2]}</p>
+      <p className="text-lg leading-relaxed text-blue-50/90"><Tw t={T[i][2]}/></p>
     </div>
     <p className="rev text-center mt-12 text-2xl md:text-3xl font-black glow">“Bunlardan sonra beni tanıdığını mı düşünüyorsun? <span className="text-cyan-300">Acınası.</span>”</p>
   </section>);}
@@ -247,28 +308,15 @@ function Ego(){
     </div></section>);}
 function Hikaye(){
   const h=DATA.hikaye;
-  const [i,setI]=useState(0);
-  return(<section id="hikaye" className="max-w-6xl mx-auto px-5 py-24">
+  return(<section id="hikaye" className="max-w-4xl mx-auto px-5 py-24">
     <Head no="04" tr="HİKÂYE AKIŞI" en="BACKGROUND"/>
-    <div className="rev grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-      {h.map((x,n)=>(<button key={n} onClick={()=>setI(n)} className={"card rounded-xl p-4 text-left "+(i===n?"!border-cyan-300 shadow-[0_0_30px_rgba(34,230,208,.35)]":"")}>
-        <div className="text-cyan-300 text-xs tracking-widest">0{n+1} · {x.yil}</div>
-        <div className="font-bold mt-1">{x.baslik}</div>
-      </button>))}
-    </div>
-    <div key={i} className="card rounded-2xl p-8 md:p-10 relative overflow-hidden" style={{animation:'up .6s both'}}>
-      <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-cyan-300/15">
-        <div>
-          <div className="text-cyan-300 text-xs tracking-[.3em]">BÖLÜM 0{i+1} · {h[i].yil}</div>
-          <h3 className="text-2xl md:text-3xl font-black mt-1 glow">{h[i].baslik}</h3>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          <button onClick={()=>setI((i-1+h.length)%h.length)} className="w-9 h-9 rounded-lg border border-cyan-300/30 text-cyan-300 hover:bg-cyan-300 hover:text-black transition flex items-center justify-center text-sm" title="Önceki">◀</button>
-          <button onClick={()=>setI((i+1)%h.length)} className="w-9 h-9 rounded-lg border border-cyan-300/30 text-cyan-300 hover:bg-cyan-300 hover:text-black transition flex items-center justify-center text-sm" title="Sonraki">▶</button>
-        </div>
-      </div>
-      <p className="text-lg leading-relaxed text-blue-50/90">{h[i].metin}</p>
-    </div>
+    {h.length===0?(<div className="rev card rounded-2xl p-10 text-center">
+      <div className="text-5xl mb-4 chain">🔒</div>
+      <div className="text-cyan-300 tracking-[.4em] text-xs">FILE LOCKED</div>
+      <p className="mt-3 text-blue-100/80">Shin’in hikâyesi henüz yazılmadı. Zincirler kırıldığında burada olacak.</p></div>)
+    :(<div className="relative border-l-2 border-cyan-300/40 pl-8 space-y-10">
+      {h.map((x,n)=>(<div key={n} className="rev relative"><span className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_14px_#22e6d0]"/>
+        <div className="card rounded-2xl p-7"><span className="inline-block px-3 py-1 border border-cyan-300/50 text-cyan-300 text-xs tracking-[.3em]" style={{fontFamily:"'Oswald',sans-serif"}}>{x.yil}</span><h3 className="text-2xl font-black mt-3">{x.baslik}</h3><p className="text-blue-100/85 mt-3 leading-relaxed">{x.metin}</p></div></div>))}</div>)}
   </section>);}
 
 function Hedef(){
@@ -289,16 +337,21 @@ function Fun(){
     <div className="rev grid grid-cols-2 md:grid-cols-3 gap-4">
       {DATA.funFacts.map(([a,b],n)=>(<div key={n} className={"flip "+(o[n]?"f":"")} onClick={()=>setO({...o,[n]:!o[n]})}>
         <div className="fi">
-          <div className="fa card border border-cyan-300/30 font-black tracking-widest text-cyan-300">{a.toUpperCase()}<br/>↻</div>
+          <div className="fa card border border-cyan-300/30 font-black tracking-widest text-cyan-300">{a.toLocaleUpperCase('tr-TR')}<br/>↻</div>
           <div className="fb bg-gradient-to-br from-blue-600 to-cyan-400 text-[#001] font-semibold text-[13px] leading-snug">{b}</div>
         </div></div>))}
     </div>
-    <p className="text-center text-xs text-blue-200/50 mt-4">Kartlara dokun / tıkla</p>
+    <div className="text-center mt-4"><button onClick={()=>setO(DATA.funFacts.every((_,n)=>o[n])?{}:Object.fromEntries(DATA.funFacts.map((_,n)=>[n,true])))} className="mag px-6 py-2 border border-cyan-300/40 text-xs tracking-[.3em] text-cyan-300 hover:border-cyan-300">HEPSİNİ ÇEVİR</button><p className="text-xs text-blue-200/50 mt-3">Kartlara dokun / tıkla</p></div>
   </section>);}
 
 function Fx(){const g=useRef(null),r=useRef(null);const fine=matchMedia('(pointer:fine)').matches;
   useEffect(()=>{if(!fine)return;let x=innerWidth/2,y=innerHeight/2,gx=x,gy=y,rx=x,ry=y,id;
-    const mv=e=>{x=e.clientX;y=e.clientY;const h=e.target.closest&&e.target.closest('a,button,.card,input');r.current.style.width=r.current.style.height=(h?54:26)+'px'};
+    let lx=0,lyy=0;
+    const mv=e=>{x=e.clientX;y=e.clientY;const h=e.target.closest&&e.target.closest('a,button,.card,input');r.current.style.width=r.current.style.height=(h?54:26)+'px';
+      document.querySelectorAll('.mag').forEach(b=>{const q=b.getBoundingClientRect();const dx=e.clientX-(q.left+q.width/2),dy=e.clientY-(q.top+q.height/2);b.style.transform=Math.hypot(dx,dy)<120?`translate(${dx*.25}px,${dy*.25}px)`:''});
+      if(Math.hypot(e.clientX-lx,e.clientY-lyy)>26){lx=e.clientX;lyy=e.clientY;const d=document.createElement('i');
+        Object.assign(d.style,{position:'fixed',left:lx+'px',top:lyy+'px',width:'5px',height:'5px',marginLeft:'-2px',marginTop:'-2px',borderRadius:'50%',background:'#22e6d0',pointerEvents:'none',zIndex:94});
+        document.body.appendChild(d);d.animate([{opacity:.8,transform:'scale(1)'},{opacity:0,transform:'scale(.2)'}],{duration:600,easing:'ease-out'}).onfinish=()=>d.remove()}};
     const ck=e=>{for(let i=0;i<14;i++){const d=document.createElement('i');const a=Math.random()*6.28,l=40+Math.random()*70;
       Object.assign(d.style,{position:'fixed',left:e.clientX+'px',top:e.clientY+'px',width:'6px',height:'6px',borderRadius:'50%',background:i%2?'#22e6d0':'#2f6bff',pointerEvents:'none',zIndex:95,boxShadow:'0 0 10px #22e6d0'});
       document.body.appendChild(d);d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*l}px,${Math.sin(a)*l}px) scale(0)`,opacity:0}],{duration:750,easing:'ease-out'}).onfinish=()=>d.remove()}};
@@ -312,7 +365,7 @@ function Gate({go}){return(<div className="gate"><div className="absolute inset-
   <div className="relative text-center px-6"><div className="text-cyan-300 tracking-[.5em] text-xs mb-6">BLUE LOCK PROJECT</div>
   <div style={{fontFamily:"'Oswald',sans-serif",fontWeight:600,letterSpacing:'.1em'}} className="text-7xl md:text-9xl bg-gradient-to-b from-slate-100 via-cyan-300 to-blue-700 bg-clip-text text-transparent">SHIN</div>
   <div className="mt-4 text-sm tracking-[.3em] text-cyan-300">𝐒𝐇𝐈𝐍𝐈𝐂𝐇𝐈𝐑𝐎 𝐊𝐈𝐑𝐈𝐒𝐀𝐊𝐈</div>
-  <button onClick={go} className="mt-10 px-10 py-3 border border-cyan-300 text-cyan-300 tracking-[.4em] text-sm hover:bg-cyan-300 hover:text-black transition">GİRİŞ ▶</button>
+  <button onClick={go} className="mag mt-10 px-10 py-3 border border-cyan-300 text-cyan-300 tracking-[.4em] text-sm hover:bg-cyan-300 hover:text-black">GİRİŞ ▶</button>
   <p className="mt-5 text-[11px] tracking-widest text-blue-200/50">TEMA MÜZİĞİ %1 SESLE BAŞLAR</p></div></div>);}
 function Player({a}){const [pl,setPl]=useState(true);const [v,setV]=useState(1);
   useEffect(()=>{a.current.volume=v/100},[v]);
@@ -325,10 +378,14 @@ function Player({a}){const [pl,setPl]=useState(true);const [v,setV]=useState(1);
 function App(){
   useReveal();
   const HAS=!!DATA.muzik;const au=useRef(null);
-  const bar=useRef(null);const [open,setOpen]=useState(!HAS);const [gone,setGone]=useState(!HAS);
-  const go=()=>{try{au.current.volume=.01;au.current.play()}catch(e){}setOpen(true);setTimeout(()=>setGone(true),800)};
+  const bar=useRef(null);const [flow,setFlow]=useState(false);
+  const onFlow=()=>{setFlow(true);document.body.classList.add('flow');setTimeout(()=>setFlow(false),2600);setTimeout(()=>document.body.classList.remove('flow'),9000)};const [open,setOpen]=useState(!HAS);const [gone,setGone]=useState(!HAS);
+  const go=()=>{try{au.current.volume=.01;au.current.play().catch(()=>{})}catch(e){}setOpen(true);setTimeout(()=>setGone(true),800)};
   useEffect(()=>{
-    const sc=()=>{if(bar.current)bar.current.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'};
+    let ly=0,tv;const rt=document.documentElement;
+    const sc=()=>{if(bar.current)bar.current.style.width=scrollY/(rt.scrollHeight-innerHeight)*100+'%';
+      rt.style.setProperty('--sy',Math.min(scrollY,900));rt.style.setProperty('--vel',Math.max(-10,Math.min(10,(scrollY-ly)*.25)));ly=scrollY;
+      clearTimeout(tv);tv=setTimeout(()=>rt.style.setProperty('--vel',0),120)};
     const mv=e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');if(!c.closest('.flip')){c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*7+'deg')}}};
     addEventListener('scroll',sc);addEventListener('mousemove',mv);
     return()=>{removeEventListener('scroll',sc);removeEventListener('mousemove',mv)};
@@ -337,8 +394,9 @@ function App(){
     {!gone&&<div style={{opacity:open?0:1,transition:'opacity .8s',position:'fixed',inset:0,zIndex:100,pointerEvents:open?'none':'auto'}}><Gate go={go}/></div>}
     {HAS&&open&&<Player a={au}/>}
     <div className="fixed top-0 left-0 h-[3px] z-[60] bg-gradient-to-r from-blue-500 to-cyan-300" ref={bar}/>
-    <Fx/><Nav/><Hero key={String(open)}/><Stats key={"s"+open}/><Ticker w={["PRODIGY","DESTROYER","BLUE LOCK","EGO","KAMAKURA","TURKUAZ","KUR · KULLAN · PARÇALA"]}/><Ticker rv w={["RAMEN","DANGO","BEYBLADE","10-12 SAAT UYKU","24 HAZİRAN","SAĞ AYAK","KAMAKURA INTER"]}/><Dosya/><Kisilik/><Ego/><Hikaye/><Hedef/><Fun/>
-    <footer className="text-center py-14 text-xs tracking-[.3em] text-cyan-300/70 border-t border-cyan-300/10"><div>𝐒𝐇𝐈𝐍𝐈𝐂𝐇𝐈𝐑𝐎 𝐊𝐈𝐑𝐈𝐒𝐀𝐊𝐈 — BLUE LOCK PLAYER FILE</div><a href="#top" className="inline-block mt-6 px-6 py-2 border border-cyan-300/40 hover:border-cyan-300 hover:text-cyan-300 transition">↑ BAŞA DÖN</a></footer></>);}
+    {flow&&<div className="fixed inset-0 z-[110] flex items-center justify-center pointer-events-none" style={{animation:'flash 2.6s both'}}><div className="text-center"><div className="glow text-white text-7xl md:text-[10rem]" style={{fontFamily:"'Oswald',sans-serif",fontWeight:600,letterSpacing:'.1em'}}>FLOW</div><div className="text-cyan-300 tracking-[.6em] text-sm mt-2">ZİNCİRLER KIRILDI</div></div></div>}
+    <Fx/><SideDots/><Nav/><Hero key={String(open)} onFlow={onFlow}/><Stats key={"s"+open}/><Ticker w={["PRODIGY","DESTROYER","BLUE LOCK","EGO","KAMAKURA","TURKUAZ","KUR · KULLAN · PARÇALA"]}/><Ticker rv w={["RAMEN","DANGO","BEYBLADE","10-12 SAAT UYKU","24 HAZİRAN","SAĞ AYAK","KAMAKURA INTER"]}/><Dosya/><Kisilik/><Ego/><Hikaye/><Hedef/><Fun/>
+    <footer className="text-center py-14 text-xs tracking-[.3em] text-cyan-300/70 border-t border-cyan-300/10"><div>𝐒𝐇𝐈𝐍𝐈𝐂𝐇𝐈𝐑𝐎 𝐊𝐈𝐑𝐈𝐒𝐀𝐊𝐈 — BLUE LOCK PLAYER FILE</div><a href="#top" className="mag inline-block mt-6 px-6 py-2 border border-cyan-300/40 hover:border-cyan-300 hover:text-cyan-300">↑ BAŞA DÖN</a></footer></>);}
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
 </body>
